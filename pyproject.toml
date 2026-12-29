@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "postfast"
+dynamic = ["version"]
+description = "Official Python client for PostFast (postfa.st), the social media scheduler. Upload media and schedule posts to Instagram, TikTok, YouTube, Facebook, LinkedIn, X, Threads, Pinterest, Bluesky, Telegram and Google Business Profile."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "PostFast", email = "support@postfa.st" }]
+keywords = [
+  "postfast", "social media", "social media scheduler", "social media api", "schedule posts", "content calendar",
+  "instagram", "tiktok", "youtube", "facebook", "linkedin", "twitter", "threads", "pinterest", "bluesky", "telegram",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Communications",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = ["requests>=2.28"]
+
+[project.urls]
+Homepage = "https://postfa.st"
+Documentation = "https://postfa.st/docs"
+Source = "https://github.com/peturgeorgievv-factory/postfast-python"
+Changelog = "https://github.com/peturgeorgievv-factory/postfast-python/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/postfast/_version.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+
+[tool.mypy]
+strict = true
+files = ["src"]

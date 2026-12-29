@@ -1,0 +1,47 @@
+name: Publish
+
+# Push a vX.Y.Z tag to release. PyPI trusts this file in this repository (trusted publishing),
+# so there is no token anywhere. The tag has to match the version of the built package.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine .
+      - run: python -m unittest discover -s tests
+      - run: python -m build
+      - name: The tag matches the built version
+        run: |
+          ls dist
+          test -f "dist/postfast-${GITHUB_REF_NAME#v}-py3-none-any.whl"
+          test -f "dist/postfast-${GITHUB_REF_NAME#v}.tar.gz"
+      - run: python -m twine check --strict dist/*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write # trusted publishing, and nothing else
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
